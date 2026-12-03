@@ -40,9 +40,6 @@
       if (transition) return;
       preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem(key, preference); } catch (_) { /* Works without persistence. */ }
-      const rect = button.getBoundingClientRect();
-      root.style.setProperty('--power-x', `${rect.left + rect.width / 2}px`);
-      root.style.setProperty('--power-y', `${rect.top + rect.height / 2}px`);
       root.classList.remove('power-pulse');
       clearTimeout(pulseTimer);
       const pulse = () => {

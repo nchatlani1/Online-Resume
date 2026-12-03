@@ -39,10 +39,19 @@
 @keyframes current-in { 0% { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes current-out { 0% { stroke-dashoffset: 0; opacity: 0; } 20% { opacity: 1; } 100% { stroke-dashoffset: 1; opacity: 0; } }
 @keyframes wire-charge { 25% { stroke: #78caff; filter: drop-shadow(0 0 4px #4daaff); } }
-.theme-reveal::view-transition-old(root) { animation: none; }
-.theme-reveal::view-transition-new(root) { animation: power-reveal .65s cubic-bezier(.16,1,.3,1) both; }
-.theme-reveal::view-transition-group(root) { animation-duration: .65s; }
-@keyframes power-reveal { from { clip-path: circle(0 at var(--power-x) var(--power-y)); } to { clip-path: circle(150vmax at var(--power-x) var(--power-y)); } }
+/* Fade one captured layer over the finished palette. Opacity avoids the
+   large, hard-edged clip-path sweep and keeps the transition compositable. */
+.theme-reveal .theme-chip * { transition: none; }
+.theme-reveal::view-transition-group(root) { animation: none; }
+.theme-reveal::view-transition-image-pair(root) { isolation: isolate; }
+.theme-reveal::view-transition-old(root) {
+  z-index: 2; mix-blend-mode: normal;
+  animation: power-fade .36s cubic-bezier(.4,0,.2,1) both;
+}
+.theme-reveal::view-transition-new(root) {
+  z-index: 1; mix-blend-mode: normal; animation: none;
+}
+@keyframes power-fade { from { opacity: 1; } to { opacity: 0; } }
 
 /* A midnight workbench. Material artwork keeps its own colors. */
 :root[data-theme="dark"] {
